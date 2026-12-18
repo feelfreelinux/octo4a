@@ -7,6 +7,7 @@ import com.octo4a.utils.preferences.MainPreferences
 import org.koin.android.ext.koin.androidLogger
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
+import org.koin.core.logger.Level
 import javax.net.ssl.HttpsURLConnection
 
 class Octo4aApplication : MultiDexApplication() {
@@ -19,7 +20,9 @@ class Octo4aApplication : MultiDexApplication() {
 
         // Start Koin
         startKoin {
-            androidLogger()
+            // Avoid INFO-level duration measurement, which calls a Kotlin Duration
+            // API unavailable in the Kotlin stdlib bundled by this legacy app.
+            androidLogger(Level.ERROR)
             androidContext(this@Octo4aApplication)
             modules(appModule)
         }

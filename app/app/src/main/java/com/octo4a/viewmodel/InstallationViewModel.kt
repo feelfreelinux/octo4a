@@ -27,8 +27,8 @@ class InstallationViewModel(context: Application, octoPrintHandlerRepository: Oc
         viewModelScope.launch {
             withIO {
                 try {
-                    // Fetch releases from octo4a-bootstrap-builder
-                    val newestReleases = githubRepository.getNewestReleases("feelfreelinux/octo4a-bootstrap-builder").toMutableList()
+                    // Fetch releases from the maintained Octo4a bootstrap builder fork.
+                    val newestReleases = githubRepository.getNewestReleases("mbolty/octo4a-bootstrap-builder").toMutableList()
 
                     // Sort for newest releases
                     newestReleases.sortByDescending { it.publishedAt }

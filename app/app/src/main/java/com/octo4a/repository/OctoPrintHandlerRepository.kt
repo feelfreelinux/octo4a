@@ -221,8 +221,9 @@ class OctoPrintHandlerRepositoryImpl(
             vspPty.createEventPipe()
         }
         _serverState.value = ServerStatus.BootingUp
+        // Keep Pillow source builds sequential during software updates on constrained ARM devices.
         octoPrintProcess =
-            bootstrapRepository.runCommand("LD_PRELOAD=/home/octoprint/ioctl-hook.so ${octoprintPath} serve -b /mnt/external/.octoprint --iknowwhatimdoing")
+            bootstrapRepository.runCommand("MAX_CONCURRENCY=1 LD_PRELOAD=/home/octoprint/ioctl-hook.so ${octoprintPath} serve -b /mnt/external/.octoprint --iknowwhatimdoing")
         Thread {
             try {
                 octoPrintProcess!!.inputStream.reader().forEachLine {

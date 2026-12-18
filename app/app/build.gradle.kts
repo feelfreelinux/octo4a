@@ -102,7 +102,7 @@ dependencies {
     implementation("androidx.camera:camera-extensions:1.0.0-alpha22")
 
     // Android-specific dependencies
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:1.4.30")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:1.5.20")
     implementation("androidx.core:core-ktx:1.3.2")
     implementation("androidx.appcompat:appcompat:1.2.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.0-beta01")
